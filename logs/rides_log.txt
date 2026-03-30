@@ -1,0 +1,5 @@
+[30-03-2026 15:17:09] RideID=1   | Rider=David          | Driver=Alice          | Type=Standard  | Fare=₹146.00   | Rating=5.0★
+[30-03-2026 17:33:28] RideID=2   | Rider=Eve            | Driver=Alice          | Type=Premium   | Fare=₹157.50   | Rating=5.0★
+[30-03-2026 18:08:06] RideID=5   | Rider=Eve            | Driver=Charlie        | Type=Standard  | Fare=₹393.75   | Rating=4.5★
+[30-03-2026 18:54:42] RideID=1   | Rider=David          | Driver=Alice          | Type=Standard  | Fare=₹110.00   | Rating=5.0★
+[30-03-2026 18:54:53] RideID=3   | Rider=Eve            | Driver=Bob            | Type=Premium   | Fare=₹270.00   | Rating=5.0★

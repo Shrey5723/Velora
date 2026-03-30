@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velora — Premium Ride Dashboard</title>
+    <meta name="description" content="Velora is a premium ride-sharing dashboard for managing riders, drivers, and ride requests with elegance.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 10 L16 24 L23 10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 10 L16 17' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <div class="status-message" id="statusMessage"></div>
+
+    <!-- RIDER PORTAL -->
+    <main id="rider-dash" class="main-tab active">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo" onclick="toggleSidebar()" style="cursor: pointer;">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="10" fill="#f97316"/>
+                        <path d="M11 12 L20 30 L29 12" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <path d="M15.5 12 L20 22" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+                        <circle cx="29" cy="12" r="1.5" fill="#fbbf24" opacity="0.7"/>
+                    </svg>
+                    <span class="logo-text">Vel<span>ora</span></span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="nav-label">RIDER ACTIONS</span>
+                <button class="tab-btn active sidebar-item" onclick="switchSubTab('r-request')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    <span class="item-text" title="Request Ride">Request Ride</span>
+                </button>
+                <button class="tab-btn sidebar-item" onclick="switchSubTab('r-cancel')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    <span class="item-text" title="Cancel Ride">Cancel Ride</span>
+                </button>
+                <button class="tab-btn sidebar-item" onclick="switchSubTab('r-fund')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                    <span class="item-text" title="Add Funds">Add Funds</span>
+                </button>
+                
+                <span class="nav-label">MANAGEMENT</span>
+                <button class="tab-btn sidebar-item" onclick="switchSubTab('r-register')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                    <span class="item-text" title="Register Rider">Register Rider</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-content">
+            <header class="topbar">
+                <div class="nav-tabs">
+                    <button class="nav-btn active" onclick="switchMainTab('rider-dash')">Rider Portal</button>
+                    <button class="nav-btn" onclick="switchMainTab('driver-dash')">Driver Portal</button>
+                </div>
+                <div class="nav-stats" id="nav-stats">Active Rides: 0</div>
+            </header>
+
+            <div class="workspace-grid">
+                <!-- Action / Form Window -->
+                <section class="content-window card">
+                    <div id="tab-r-request" class="tab-content active">
+                        <h2>Request a Ride</h2>
+                        <form id="requestForm" onsubmit="requestRide(event)">
+                            <div class="form-group">
+                                <label>Rider ID</label>
+                                <input type="number" id="reqRiderId" required placeholder="e.g. 201">
+                            </div>
+                            <div class="form-group">
+                                <label>Distance (km)</label>
+                                <input type="number" step="0.1" id="reqDistance" required placeholder="e.g. 15.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Ride Type</label>
+                                <select id="reqRideType">
+                                    <option value="Standard">Standard</option>
+                                    <option value="Premium">Premium</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Request Ride</button>
+                        </form>
+                    </div>
+
+                    <div id="tab-r-cancel" class="tab-content">
+                        <div class="cancel-zone">
+                            <div class="cancel-zone-header">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                                <span>Cancel a Ride</span>
+                            </div>
+                            <p class="cancel-zone-desc">Cancel a pending or accepted ride. Ongoing rides may incur a cancellation fee.</p>
+                            <form id="cancelForm" onsubmit="cancelRide(event)">
+                                <div class="form-group">
+                                    <label>Ride ID to Cancel</label>
+                                    <input type="number" id="cancelRideId" required placeholder="e.g. 1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Reason (optional)</label>
+                                    <select id="cancelReason">
+                                        <option value="changed_mind">Changed my mind</option>
+                                        <option value="driver_too_far">Driver is too far</option>
+                                        <option value="wrong_location">Wrong pickup location</option>
+                                        <option value="found_alternative">Found another ride</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-danger" id="cancelRideBtn">Cancel Ride</button>
+                            </form>
+                        </div>
+                        <div class="cancel-active-rides" id="cancelableRidesSection">
+                            <h4>Your Cancellable Rides</h4>
+                            <div id="cancelableRidesList" class="cancelable-list">
+                                <p class="empty-state">No active or pending rides to cancel.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-r-fund" class="tab-content">
+                        <h2>Add Wallet Funds</h2>
+                        <form id="fundForm" onsubmit="addFunds(event)">
+                            <div class="form-group">
+                                <label>Rider ID</label>
+                                <input type="number" id="fundRiderId" required placeholder="e.g. 201">
+                            </div>
+                            <div class="form-group">
+                                <label>Amount (₹)</label>
+                                <input type="number" step="1" min="1" id="fundAmount" required placeholder="500">
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Add Funds</button>
+                        </form>
+                    </div>
+
+                    <div id="tab-r-register" class="tab-content">
+                        <h2>Register New Rider</h2>
+                        <form id="riderForm" onsubmit="registerRider(event)">
+                            <div class="form-group">
+                                <label>Rider ID</label>
+                                <input type="number" id="rId" placeholder="e.g. 203" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="rName" placeholder="Full Name" required>
+                            </div>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rPremium"> Premium Member
+                            </label>
+                            <button type="submit" class="btn btn-outline" style="margin-top:1rem;">Add Rider</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Tables Window -->
+                <section class="tables-window">
+                    <div class="card table-card" style="margin-bottom: 1.5rem;">
+                        <div class="card-header">
+                            <h2>Your Pending Requests</h2>
+                            <span class="badge badge-gold" id="pendingCount">0</span>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="pendingTableRider">
+                                <thead>
+                                    <tr>
+                                        <th>Ride ID</th>
+                                        <th>Rider</th>
+                                        <th>Distance</th>
+                                        <th>Type</th>
+                                        <th>Fare</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <div class="card-header">
+                            <h2>Registered Riders</h2>
+                            <span class="badge badge-teal" id="riderCount">0 total</span>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="ridersTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Wallet (₹)</th>
+                                        <th>Current Ride</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- DRIVER PORTAL -->
+    <main id="driver-dash" class="main-tab" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo" onclick="toggleSidebar()" style="cursor: pointer;">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="10" fill="#f97316"/>
+                        <path d="M11 12 L20 30 L29 12" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <path d="M15.5 12 L20 22" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+                        <circle cx="29" cy="12" r="1.5" fill="#fbbf24" opacity="0.7"/>
+                    </svg>
+                    <span class="logo-text">Vel<span>ora</span></span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="nav-label">DRIVER ACTIONS</span>
+                <button class="tab-btn active sidebar-item" onclick="switchSubTab('d-accept')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                    <span class="item-text" title="Accept Ride">Accept Ride</span>
+                </button>
+                <button class="tab-btn sidebar-item" onclick="switchSubTab('d-active')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span class="item-text" title="Manage Active">Manage Active</span>
+                </button>
+                <button class="tab-btn sidebar-item" onclick="switchSubTab('d-toggle')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                    <span class="item-text" title="Status Toggle">Status Toggle</span>
+                </button>
+
+                <span class="nav-label">MANAGEMENT</span>
+                <button class="tab-btn sidebar-item" onclick="switchSubTab('d-register')">
+                    <svg class="item-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                    <span class="item-text" title="Register Driver">Register Driver</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-content">
+            <header class="topbar">
+                <div class="nav-tabs">
+                    <button class="nav-btn" onclick="switchMainTab('rider-dash')">Rider Portal</button>
+                    <button class="nav-btn active" onclick="switchMainTab('driver-dash')">Driver Portal</button>
+                </div>
+            </header>
+
+            <div class="workspace-grid">
+                <!-- Action / Form Window -->
+                <section class="content-window card">
+                    <div id="tab-d-accept" class="tab-content active">
+                        <h2>Accept Pending Ride</h2>
+                        <form id="acceptForm" onsubmit="acceptRide(event)">
+                            <div class="form-group">
+                                <label>Driver ID</label>
+                                <input type="number" id="accDriverId" required placeholder="e.g. 101">
+                            </div>
+                            <div class="form-group">
+                                <label>Ride ID (Pending)</label>
+                                <input type="number" id="accRideId" required placeholder="e.g. 1">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Accept Request</button>
+                        </form>
+                    </div>
+
+                    <div id="tab-d-active" class="tab-content">
+                        <h2>Manage Active Ride</h2>
+                        <form id="startForm" onsubmit="startRide(event)" style="margin-bottom: 2rem;">
+                            <div class="form-group">
+                                <label>Ride ID to Start</label>
+                                <input type="number" id="startRideId" required placeholder="e.g. 1">
+                            </div>
+                            <button type="submit" class="btn btn-outline" style="border-color: #10b981; color: #10b981;">Start Ride</button>
+                        </form>
+
+                        <form id="completeForm" onsubmit="completeRide(event)">
+                            <div class="form-group">
+                                <label>Ride ID to Complete</label>
+                                <input type="number" id="compRideId" required placeholder="e.g. 1">
+                            </div>
+                            <div class="form-group">
+                                <label>Driver Rating (0-5)</label>
+                                <input type="number" step="0.1" max="5" min="0" id="compRating" required placeholder="5.0">
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Complete & Collect Fare</button>
+                        </form>
+                    </div>
+
+                    <div id="tab-d-toggle" class="tab-content">
+                        <h2>Go Online / Offline</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Toggle your availability to receive ride assignments.</p>
+                        <form onsubmit="toggleAvailability(event)">
+                            <div class="form-group">
+                                <label>Driver ID</label>
+                                <input type="number" id="toggDriverId" required placeholder="e.g. 102">
+                            </div>
+                            <button type="submit" class="btn btn-outline">Toggle Status</button>
+                        </form>
+                    </div>
+
+                    <div id="tab-d-register" class="tab-content">
+                        <h2>Register New Driver</h2>
+                        <form id="driverForm" onsubmit="registerDriver(event)">
+                            <div class="form-group">
+                                <label>Driver ID</label>
+                                <input type="number" id="dId" placeholder="e.g. 104" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="dName" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Vehicle Number</label>
+                                <input type="text" id="dVehicle" placeholder="e.g. KA-01-XXXX" required>
+                            </div>
+                            <button type="submit" class="btn btn-outline" style="margin-top:1rem;">Add Driver</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Tables Window -->
+                <section class="tables-window">
+                    <div class="card table-card" style="margin-bottom: 1.5rem;">
+                        <div class="card-header">
+                            <h2>Available Requests (Pending)</h2>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="pendingTableDriver">
+                                <thead>
+                                    <tr>
+                                        <th>Ride ID</th>
+                                        <th>Rider</th>
+                                        <th>Distance</th>
+                                        <th>Type</th>
+                                        <th>Fare</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card table-card" style="margin-bottom: 1.5rem;">
+                        <div class="card-header">
+                            <h2>Active Rides</h2>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="activeTableDriver">
+                                <thead>
+                                    <tr>
+                                        <th>Ride ID</th>
+                                        <th>Rider</th>
+                                        <th>Driver</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <div class="card-header">
+                            <h2>Drivers Fleet</h2>
+                            <span class="badge badge-teal" id="driverCount">0 total</span>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="driversTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Vehicle</th>
+                                        <th>Rating</th>
+                                        <th>Earnings</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Essential Sidebar Toggle Logic -->
+<script>
+    function toggleSidebar() {
+        document.body.classList.toggle('sidebar-collapsed');
+    }
+</script>
+<script src="/js/app.js"></script>
+</body>
+</html>

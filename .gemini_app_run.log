@@ -1,0 +1,60 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.ridesystem:ridesharingsystem >------------------
+[INFO] Building RideSharingSystem 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.4:run (default-cli) > test-compile @ ridesharingsystem >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ridesharingsystem ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ridesharingsystem ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ridesharingsystem ---
+[INFO] skip non existing resourceDirectory /Users/patelshreymukeshbhai/Desktop/Projectttts/RideSharingSystem/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ridesharingsystem ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot:3.2.4:run (default-cli) < test-compile @ ridesharingsystem <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.4:run (default-cli) @ ridesharingsystem ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.4)
+
+2026-03-30T21:09:10.585+05:30  INFO 36665 --- [           main] com.ridesystem.RideSharingApp            : Starting RideSharingApp using Java 25.0.2 with PID 36665 (/Users/patelshreymukeshbhai/Desktop/Projectttts/RideSharingSystem/target/classes started by patelshreymukeshbhai in /Users/patelshreymukeshbhai/Desktop/Projectttts/RideSharingSystem)
+2026-03-30T21:09:10.586+05:30  INFO 36665 --- [           main] com.ridesystem.RideSharingApp            : No active profile set, falling back to 1 default profile: "default"
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/Users/patelshreymukeshbhai/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.19/tomcat-embed-core-10.1.19.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-30T21:09:10.843+05:30  INFO 36665 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-30T21:09:10.847+05:30  INFO 36665 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-30T21:09:10.847+05:30  INFO 36665 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-03-30T21:09:10.866+05:30  INFO 36665 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-30T21:09:10.866+05:30  INFO 36665 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 264 ms
+2026-03-30T21:09:10.898+05:30  INFO 36665 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-03-30T21:09:10.969+05:30  INFO 36665 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-03-30T21:09:10.972+05:30  INFO 36665 --- [           main] com.ridesystem.RideSharingApp            : Started RideSharingApp in 0.491 seconds (process running for 0.587)
+Initializing Mock Data for Web Preview...
+  ✔ Driver  Ananya         (ID: 101 | Vehicle: KA-01-1234) registered.
+  ✔ Driver  Rahul          (ID: 102 | Vehicle: KA-05-9876) registered.
+  ✔ Driver  Vikram         (ID: 103 | Vehicle: MH-12-4567) registered.
+  ✔ Rider   Sanjay         (ID: 201 | Type: Premium ★) registered.
+  ✔ Rider   Priya          (ID: 202 | Type: Standard) registered.
+2026-03-30T21:09:13.199+05:30  INFO 36665 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-30T21:09:13.199+05:30  INFO 36665 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-30T21:09:13.200+05:30  INFO 36665 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
